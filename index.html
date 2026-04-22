@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CarDeal AI — AI-анализ для автодилеров Израиля</title>
+<meta name="description" content="Проанализируйте любую машину за 30 секунд. BUY, NO BUY или NEGOTIATE — с оценкой прибыли, ликвидности и рисков. Для дилеров в Израиле." />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Heebo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = { darkMode: "class" };
+</script>
+<style>
+  :root {
+    --surface: #FFFFFF;
+    --surface-alt: #F9FAFB;
+    --fg: #111827;
+    --fg-secondary: #4B5563;
+    --fg-muted: #6B7280;
+    --fg-subtle: #9CA3AF;
+    --border: #E5E7EB;
+    --border-strong: #D1D5DB;
+    --accent: #2563EB;
+    --accent-strong: #1D4ED8;
+    --success: #059669;
+    --warning: #D97706;
+    --danger: #DC2626;
+  }
+  html.dark {
+    --surface: #0B0F1A;
+    --surface-alt: #131827;
+    --fg: #F9FAFB;
+    --fg-secondary: #CBD5E1;
+    --fg-muted: #94A3B8;
+    --fg-subtle: #64748B;
+    --border: #1F2937;
+    --border-strong: #334155;
+    --accent: #3B82F6;
+    --accent-strong: #60A5FA;
+    --success: #10B981;
+    --warning: #F59E0B;
+    --danger: #EF4444;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: var(--surface);
+    color: var(--fg);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 200ms, color 200ms;
+  }
+  html[lang="he"] body {
+    font-family: "Heebo", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  ::selection { background: #BFDBFE; color: #111827; }
+  html.dark ::selection { background: #2563EB; color: white; }
+</style>
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" crossorigin="anonymous"></script>
+<script src="./data.js"></script>
+</head>
+<body class="bg-[var(--surface)] text-[var(--fg)]">
+<div id="root"></div>
+<script type="text/babel" src="./components.jsx"></script>
+</body>
+</html>
