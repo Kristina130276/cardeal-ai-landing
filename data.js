@@ -134,7 +134,8 @@ window.DATA = {
     },
     cta: {
       title: "Готовы использовать в работе?",
-      sub: "Полная версия с историей сделок, базой машин и персональными настройками — внутри Telegram-бота.",
+      sub:
+        "В Telegram-боте CarFlip AI — тот же сценарий: марка, модель, год, пробег, цена и при необходимости код ошибки (DTC). Никакого склада, учёта или лишних разделов — только машины и диагностика.",
       primary: "Открыть в Telegram",
       small: "Бесплатно на время MVP. Никаких карт и подписок.",
     },
@@ -284,7 +285,8 @@ window.DATA = {
     },
     cta: {
       title: "Ready to use it at work?",
-      sub: "The full version — with deal history, car database, and personal settings — lives inside the Telegram bot.",
+      sub:
+        "CarFlip AI on Telegram is the same flow: brand, model, year, mileage, price, and an optional diagnostic fault code (DTC). No warehouse/inventory modules or extra sections—just cars and fault codes.",
       primary: "Open in Telegram",
       small: "Free during MVP. No cards, no subscriptions.",
     },
@@ -434,7 +436,8 @@ window.DATA = {
     },
     cta: {
       title: "מוכנים להשתמש בעבודה?",
-      sub: "הגרסה המלאה — עם היסטוריית עסקאות, מאגר רכבים והגדרות אישיות — נמצאת בתוך הבוט בטלגרם.",
+      sub:
+        "בבוט CarFlip AI בטלגרם — אותו תהליך: יצרן, דגם, שנה, ק״מ, מחיר ואופציונלית קוד תקלה (DTC). בלי מלאי/מחסן ומסכים מיותרים — רק רכב וקודי אבחון.",
       primary: "פתיחה בטלגרם",
       small: "חינם בגרסת MVP. ללא כרטיסי אשראי ומנויים.",
     },

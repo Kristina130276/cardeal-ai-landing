@@ -18,8 +18,12 @@ const I = {
   telegram: <><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></>,
 };
 
-// ---------- Analyzer logic (ported from app.py) ----------
-function estimateMarketPrice(year, mileage) {
+// ---------- Analyzer logic (ported from app.py + vehicle_price_tiers.py) ----
+// The old `estimateMarketPrice` ignored brand/model entirely (hardcoded
+// base = 210_000) which caused up to 2x errors between performance trims
+// (AMG / M / RS) and base models. Classification + price-tier lookup now
+// happens in vehicle_taxonomy.js (loaded globally as VehicleTaxonomy).
+function legacyEstimate(year, mileage) {
   const age = Math.max(0, 2026 - year);
   const base = 210000;
   const agePenalty = age * 11500;
@@ -27,7 +31,11 @@ function estimateMarketPrice(year, mileage) {
   return Math.max(25000, base - agePenalty - mileagePenalty);
 }
 
-function getLiquidity(year, mileage, priceGap) {
+function getLiquidity(year, mileage, priceGap, isPerformance) {
+  if (isPerformance) {
+    if (year >= 2022 && mileage <= 60000 && priceGap >= 0) return "Medium";
+    return "Low";
+  }
   if (year >= 2021 && mileage <= 90000 && priceGap >= 0) return "High";
   if (year >= 2018 && mileage <= 140000 && priceGap > -15000) return "Medium";
   return "Low";
@@ -51,6 +59,9 @@ const LOC = {
     tuned: (b, m, ml) => `Оценка для ${b} ${m} по данным рынка ${ml}.`,
     generic: (ml) => `Оценка относительно похожих машин на ${ml}.`,
     market: (ml) => `Рынок: ${ml}`,
+    warnPerfApprox: "Обнаружена performance-версия (AMG / M / RS / S), но точных данных по ней нет. Оценка приблизительная — обязательно сверьте цену с живыми объявлениями вручную.",
+    warnApprox: "Нет точного совпадения по комплектации. Диапазон прибыли — ориентировочный.",
+    warnPerfDowngrade: "Performance-версия без точных рыночных данных: решение понижено с BUY до NEGOTIATE до ручной проверки.",
   },
   en: {
     priceGapBig: (v) => `Listed price is around ${v} below estimated market value.`,
@@ -65,6 +76,9 @@ const LOC = {
     tuned: (b, m, ml) => `Assessment tuned for ${b} ${m} using ${ml} listing behavior.`,
     generic: (ml) => `Assessment benchmarked against similar vehicles on ${ml}.`,
     market: (ml) => `Market: ${ml}`,
+    warnPerfApprox: "Performance version (AMG / M / RS / S) detected but no exact market data available. Estimate is approximate — verify the listing price against live market comps manually.",
+    warnApprox: "No exact trim match — profit range is indicative only.",
+    warnPerfDowngrade: "Performance trim without exact price data — BUY downgraded to NEGOTIATE until a manual market check is done.",
   },
   he: {
     priceGapBig: (v) => `המחיר נמוך בכ-${v} משווי השוק המוערך — מרווח רווח טוב.`,
@@ -79,6 +93,9 @@ const LOC = {
     tuned: (b, m, ml) => `הערכה מכוונת ל-${b} ${m} לפי התנהגות המודעות ב-${ml}.`,
     generic: (ml) => `הערכה ביחס לרכבים דומים ב-${ml}.`,
     market: (ml) => `שוק: ${ml}`,
+    warnPerfApprox: "זוהתה גרסת ביצועים (AMG / M / RS / S) אך אין עליה נתוני שוק מדויקים. ההערכה משוערת — יש לאמת מחירון מול מודעות חיות ידנית.",
+    warnApprox: "אין התאמה מדויקת לגרסה. טווח הרווח אינדיקטיבי בלבד.",
+    warnPerfDowngrade: "גרסת ביצועים ללא נתוני מחיר מדויקים: ההמלצה הורדה מ-BUY ל-NEGOTIATE עד לבדיקה ידנית.",
   },
 };
 
@@ -92,14 +109,40 @@ function analyzeCar(data, lang) {
   const marketLabel = "Israel (Yad2)";
   const L = LOC[lang] || LOC.en;
 
-  const marketEstimate = estimateMarketPrice(year, mileage);
+  // Defensive fallback: if the taxonomy script failed to load, emulate the
+  // old code path so the page still renders something meaningful.
+  const VT = (typeof window !== "undefined" && window.VehicleTaxonomy) || null;
+  let classification;
+  let estimate;
+  if (VT) {
+    classification = VT.classifyVehicle(brand, model);
+    estimate = VT.estimatePrice(classification, year, mileage);
+  } else {
+    classification = { isPerformance: false, brand: "", family: "", trim: "", tier: "unknown" };
+    estimate = {
+      valueIls: legacyEstimate(year, mileage),
+      referencePriceIls: legacyEstimate(year, mileage),
+      matchConfidence: "legacy_fallback",
+      notes: [],
+      isApproximate: true,
+    };
+  }
+
+  const marketEstimate = estimate.valueIls;
   const priceGap = marketEstimate - price;
 
   let low = Math.max(0, marketEstimate - (price + 7500));
   let high = Math.max(low, marketEstimate - (price - 7500));
 
   const explanation = [];
+  const warnings = [];
   const risks = [];
+
+  if (classification.isPerformance && estimate.isApproximate) {
+    warnings.push(L.warnPerfApprox);
+  } else if (estimate.isApproximate) {
+    warnings.push(L.warnApprox);
+  }
 
   if (priceGap >= 15000) explanation.push(L.priceGapBig(fmtILS(priceGap)));
   else if (priceGap > 0) explanation.push(L.priceGapSmall(fmtILS(priceGap)));
@@ -126,11 +169,19 @@ function analyzeCar(data, lang) {
   else if (priceGap >= 10000 && mileage <= 120000 && !errorCode) decision = "BUY";
   else decision = "NEGOTIATE";
 
-  const liquidity = getLiquidity(year, mileage, priceGap);
+  // Guard-rail: never BUY a performance car without an exact price match.
+  if (decision === "BUY" && classification.isPerformance && estimate.isApproximate) {
+    decision = "NEGOTIATE";
+    risks.unshift(L.warnPerfDowngrade);
+  }
+
+  const liquidity = getLiquidity(year, mileage, priceGap, classification.isPerformance);
   const riskSummary = risks.length ? risks[0] : L.noRedFlags;
 
   if (brand && model) explanation.push(L.tuned(brand, model, marketLabel));
   else explanation.push(L.generic(marketLabel));
+
+  const orderedExplanation = warnings.concat(explanation);
 
   return {
     decision,
@@ -138,7 +189,18 @@ function analyzeCar(data, lang) {
     liquidity,
     risk: riskSummary,
     market: L.market(marketLabel),
-    explanation: explanation.slice(0, 3),
+    explanation: orderedExplanation.slice(0, 4),
+    matchConfidence: estimate.matchConfidence,
+    approximate: estimate.isApproximate,
+    warnings,
+    classification: {
+      brand: classification.brand,
+      family: classification.family,
+      trim: classification.trim,
+      tier: classification.tier,
+      isPerformance: classification.isPerformance,
+      referencePrice: estimate.referencePriceIls,
+    },
   };
 }
 
@@ -433,8 +495,21 @@ function Demo({ t, lang }) {
           </form>
         </div>
 
+        {result && result.warnings && result.warnings.length > 0 && (
+          <div id="demo-result" className="mt-6 p-4 sm:p-5 rounded-2xl border border-amber-500/40 bg-amber-500/10 text-amber-600 dark:text-amber-400">
+            <div className="flex gap-3 items-start">
+              <span className="mt-0.5"><Icon path={I.x} size={16} /></span>
+              <div className="text-sm leading-relaxed">
+                {result.warnings.map((w, i) => (
+                  <div key={i} className={i > 0 ? "mt-2" : ""}>{w}</div>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
+
         {result && (
-          <div id="demo-result" className="mt-6 p-6 sm:p-8 rounded-3xl border border-[var(--border)] bg-[var(--surface)]">
+          <div id={result.warnings && result.warnings.length ? undefined : "demo-result"} className="mt-6 p-6 sm:p-8 rounded-3xl border border-[var(--border)] bg-[var(--surface)]">
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
               <div>
                 <div className="text-xs font-semibold tracking-widest uppercase text-[var(--fg-muted)] mb-1">{L.decision}</div>
