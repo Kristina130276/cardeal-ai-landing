@@ -9,14 +9,21 @@ window.DATA = {
     navCta: "Открыть в Telegram",
     telegramUrl: "https://t.me/carflip_ai_bot",
     hero: {
-      badge: "AI-анализ для автодилеров",
+      badge: "CarFlip AI — AI Assistant для дилеров",
       h1pre: "AI-решения о покупке машин",
       h1post: "для дилеров в Израиле.",
       lead:
-        "Проанализируйте любую машину за 30 секунд. BUY, NO BUY или NEGOTIATE — с оценкой прибыли, ликвидности и рисков. На основе рыночных данных и правил, отточенных на реальных сделках.",
+        "Проанализируйте любую машину — обычно за 1–2 минуты. BUY, NO BUY или CONDITIONAL — с оценкой прибыли, ликвидности и рисков. На основе рыночных данных и правил, отточенных на реальных сделках.",
+      note:
+        "CarFlip AI — AI Assistant для дилеров и автокомпаний в Израиле. Сайт даёт краткий просмотр. Полный разбор — в Telegram-боте @carflip_ai_bot.",
       ctaPrimary: "Попробовать анализ",
       ctaSecondary: "Открыть в Telegram",
-      meta: ["30 секунд на анализ", "Израильский рынок", "Бесплатно в MVP"],
+      meta: ["обычно 1–2 минуты", "Израильский рынок", "Бесплатно в MVP"],
+    },
+    trust: {
+      title: "Опыт и роль AI",
+      body:
+        "15+ лет опыта Mercedes-Benz / автобизнес. AI не заменяет финальное решение менеджера, а помогает быстрее собрать рынок, риски, ликвидность и confidence.",
     },
     problem: {
       eyebrow: "Проблема",
@@ -35,13 +42,13 @@ window.DATA = {
     solution: {
       eyebrow: "Решение",
       title: "AI отвечает на главный вопрос:",
-      titleHighlight: "BUY, NO BUY или NEGOTIATE.",
-      sub: "Вводите параметры машины — получаете решение, оценку прибыли и риски. За 30 секунд.",
+      titleHighlight: "BUY, NO BUY или CONDITIONAL.",
+      sub: "Вводите параметры машины — получаете решение, оценку прибыли и риски. Обычно за 1–2 минуты.",
       items: [
         {
           n: "01",
-          t: "Решение за 30 секунд",
-          d: "BUY / NO BUY / NEGOTIATE — чёткая рекомендация с обоснованием в двух-трёх предложениях.",
+          t: "Решение обычно за 1–2 минуты",
+          d: "BUY / NO BUY / CONDITIONAL — чёткая рекомендация с обоснованием в двух-трёх предложениях.",
         },
         {
           n: "02",
@@ -73,7 +80,7 @@ window.DATA = {
     how: {
       eyebrow: "Как работает",
       title: "Три шага.",
-      titleHighlight: "Меньше минуты.",
+      titleHighlight: "Обычно 1–2 минуты.",
       sub: "Никакого обучения, установки и подписок. Просто введите данные и получите ответ.",
       steps: [
         {
@@ -89,14 +96,14 @@ window.DATA = {
         {
           n: "03",
           t: "Решение и прибыль",
-          d: "BUY / NO BUY / NEGOTIATE с диапазоном прибыли, ликвидностью и кратким обоснованием.",
+          d: "BUY / NO BUY / CONDITIONAL с диапазоном прибыли, ликвидностью и кратким обоснованием.",
         },
       ],
     },
     demo: {
       eyebrow: "Демо",
       title: "Попробуйте прямо сейчас.",
-      sub: "Введите параметры реальной машины — получите анализ за 30 секунд. Без регистрации.",
+      sub: "Введите параметры реальной машины — получите анализ обычно за 1–2 минуты. Без регистрации.",
       labels: {
         brand: "Марка",
         brandPh: "Toyota",
@@ -124,7 +131,7 @@ window.DATA = {
       decisions: {
         BUY: "Покупать",
         "NO BUY": "Не покупать",
-        NEGOTIATE: "Торговаться",
+        CONDITIONAL: "Условно",
       },
       liquidity: {
         High: "Высокая",
@@ -140,14 +147,14 @@ window.DATA = {
       small: "Бесплатно на время MVP. Никаких карт и подписок.",
     },
     footer: {
-      tag: "CarDeal AI",
-      desc: "AI-анализ для автодилеров Израиля. От данных — к решениям.",
+      tag: "CarFlip AI",
+      desc: "AI Assistant для дилеров и автокомпаний в Израиле. От данных — к решениям.",
       cols: [
         { t: "Продукт", links: ["Анализатор", "Telegram-бот", "Roadmap"] },
         { t: "Для кого", links: ["Дилеры", "Перекупщики", "Автосалоны"] },
         { t: "Связь", links: ["Telegram", "Email"] },
       ],
-      rights: "© 2026 CarDeal AI. Все права защищены.",
+      rights: "© 2026 CarFlip AI. Все права защищены.",
     },
   },
   en: {
@@ -160,14 +167,21 @@ window.DATA = {
     navCta: "Open in Telegram",
     telegramUrl: "https://t.me/carflip_ai_bot",
     hero: {
-      badge: "AI analysis for car dealers",
+      badge: "CarFlip AI — AI Assistant for dealers",
       h1pre: "AI-powered car buying decisions",
       h1post: "for dealers in Israel.",
       lead:
-        "Analyze any car in 30 seconds. BUY, NO BUY, or NEGOTIATE — with profit estimate, liquidity score, and risk breakdown. Built on market data and rules sharpened on real deals.",
+        "Analyze any car — usually in 1–2 minutes. BUY, NO BUY, or CONDITIONAL — with profit estimate, liquidity score, and risk breakdown. Built on market data and rules sharpened on real deals.",
+      note:
+        "CarFlip AI — AI Assistant for dealers and automotive companies in Israel. This site offers a brief preview. Full analysis is in the Telegram bot @carflip_ai_bot.",
       ctaPrimary: "Try the analyzer",
       ctaSecondary: "Open in Telegram",
-      meta: ["30-second analysis", "Israeli market", "Free during MVP"],
+      meta: ["Usually 1–2 minutes", "Israeli market", "Free during MVP"],
+    },
+    trust: {
+      title: "Experience & role of AI",
+      body:
+        "15+ years in Mercedes-Benz / automotive business. AI does not replace the manager's final call—it helps you gather market, risks, liquidity, and confidence faster.",
     },
     problem: {
       eyebrow: "Problem",
@@ -186,13 +200,13 @@ window.DATA = {
     solution: {
       eyebrow: "Solution",
       title: "AI answers the one question:",
-      titleHighlight: "BUY, NO BUY, or NEGOTIATE.",
-      sub: "Enter car parameters — get a decision, profit estimate, and risks. In 30 seconds.",
+      titleHighlight: "BUY, NO BUY, or CONDITIONAL.",
+      sub: "Enter car parameters — get a decision, profit estimate, and risks. Usually in 1–2 minutes.",
       items: [
         {
           n: "01",
-          t: "Decision in 30 seconds",
-          d: "BUY / NO BUY / NEGOTIATE — clear recommendation with a two-three sentence rationale.",
+          t: "Decision in 1–2 minutes",
+          d: "BUY / NO BUY / CONDITIONAL — clear recommendation with a two-three sentence rationale.",
         },
         {
           n: "02",
@@ -224,7 +238,7 @@ window.DATA = {
     how: {
       eyebrow: "How it works",
       title: "Three steps.",
-      titleHighlight: "Under a minute.",
+      titleHighlight: "Usually 1–2 minutes.",
       sub: "No training, installs, or subscriptions. Enter the data, get the answer.",
       steps: [
         {
@@ -240,14 +254,14 @@ window.DATA = {
         {
           n: "03",
           t: "Decision & profit",
-          d: "BUY / NO BUY / NEGOTIATE with profit range, liquidity score, and concise reasoning.",
+          d: "BUY / NO BUY / CONDITIONAL with profit range, liquidity score, and concise reasoning.",
         },
       ],
     },
     demo: {
       eyebrow: "Demo",
       title: "Try it right now.",
-      sub: "Enter real car parameters and get your analysis in 30 seconds. No signup.",
+      sub: "Enter real car parameters and get your analysis in 1–2 minutes. No signup.",
       labels: {
         brand: "Brand",
         brandPh: "Toyota",
@@ -275,7 +289,7 @@ window.DATA = {
       decisions: {
         BUY: "Buy",
         "NO BUY": "No buy",
-        NEGOTIATE: "Negotiate",
+        CONDITIONAL: "Conditional",
       },
       liquidity: {
         High: "High",
@@ -291,14 +305,14 @@ window.DATA = {
       small: "Free during MVP. No cards, no subscriptions.",
     },
     footer: {
-      tag: "CarDeal AI",
-      desc: "AI analysis for car dealers in Israel. From data to decisions.",
+      tag: "CarFlip AI",
+      desc: "AI Assistant for dealers and automotive companies in Israel. From data to decisions.",
       cols: [
         { t: "Product", links: ["Analyzer", "Telegram bot", "Roadmap"] },
         { t: "For whom", links: ["Dealers", "Resellers", "Showrooms"] },
         { t: "Contact", links: ["Telegram", "Email"] },
       ],
-      rights: "© 2026 CarDeal AI. All rights reserved.",
+      rights: "© 2026 CarFlip AI. All rights reserved.",
     },
   },
   he: {
@@ -311,14 +325,21 @@ window.DATA = {
     navCta: "פתיחה בטלגרם",
     telegramUrl: "https://t.me/carflip_ai_bot",
     hero: {
-      badge: "ניתוח AI לסוחרי רכב",
+      badge: "CarFlip AI — AI Assistant לסוחרים",
       h1pre: "החלטות קנייה חכמות",
       h1post: "לסוחרי רכב בישראל.",
       lead:
-        "נתחו כל רכב תוך 30 שניות. לקנות, לא לקנות או לנהל משא ומתן — עם הערכת רווח, נזילות וסיכונים. מבוסס על נתוני שוק וחוקים שחודדו על עסקאות אמיתיות.",
+        "נתחו כל רכב — בדרך כלל תוך 1–2 דקות. BUY, NO BUY או CONDITIONAL — עם הערכת רווח, נזילות וסיכונים. מבוסס על נתוני שוק וחוקים שחודדו על עסקאות אמיתיות.",
+      note:
+        "CarFlip AI — AI Assistant לסוחרים וחברות רכב בישראל. האתר נותן תצוגה מקדימה קצרה. ניתוח מלא — בבוט הטלגרם @carflip_ai_bot.",
       ctaPrimary: "נסו את המנתח",
       ctaSecondary: "פתיחה בטלגרם",
-      meta: ["ניתוח תוך 30 שניות", "שוק ישראלי", "חינם בגרסת MVP"],
+      meta: ["בדרך כלל 1–2 דקות", "שוק ישראלי", "חינם בגרסת MVP"],
+    },
+    trust: {
+      title: "ניסיון ותפקיד ה-AI",
+      body:
+        "15+ שנות ניסיון ב-Mercedes-Benz / עולם הרכב. AI לא מחליף את ההחלטה הסופית של המנהל, אלא עוזר לאסוף מהר יותר שוק, סיכונים, נזילות ו-confidence.",
     },
     problem: {
       eyebrow: "הבעיה",
@@ -337,13 +358,13 @@ window.DATA = {
     solution: {
       eyebrow: "פתרון",
       title: "AI עונה על השאלה המרכזית:",
-      titleHighlight: "לקנות, לא לקנות או לנהל משא ומתן.",
-      sub: "הזינו פרמטרים של רכב — קבלו החלטה, הערכת רווח וסיכונים. תוך 30 שניות.",
+      titleHighlight: "BUY, NO BUY או CONDITIONAL.",
+      sub: "הזינו פרמטרים של רכב — קבלו החלטה, הערכת רווח וסיכונים. בדרך כלל תוך 1–2 דקות.",
       items: [
         {
           n: "01",
-          t: "החלטה תוך 30 שניות",
-          d: "BUY / NO BUY / NEGOTIATE — המלצה ברורה עם נימוק ב-2-3 משפטים.",
+          t: "החלטה בדרך כלל תוך 1–2 דקות",
+          d: "BUY / NO BUY / CONDITIONAL — המלצה ברורה עם נימוק ב-2-3 משפטים.",
         },
         {
           n: "02",
@@ -375,7 +396,7 @@ window.DATA = {
     how: {
       eyebrow: "איך זה עובד",
       title: "שלושה שלבים.",
-      titleHighlight: "פחות מדקה.",
+      titleHighlight: "בדרך כלל 1–2 דקות.",
       sub: "ללא הדרכה, התקנות או מנויים. פשוט הזינו את הנתונים וקבלו תשובה.",
       steps: [
         {
@@ -391,14 +412,14 @@ window.DATA = {
         {
           n: "03",
           t: "החלטה ורווח",
-          d: "BUY / NO BUY / NEGOTIATE עם טווח רווח, נזילות ונימוק קצר.",
+          d: "BUY / NO BUY / CONDITIONAL עם טווח רווח, נזילות ונימוק קצר.",
         },
       ],
     },
     demo: {
       eyebrow: "דמו",
       title: "נסו עכשיו.",
-      sub: "הזינו פרמטרים של רכב אמיתי וקבלו ניתוח תוך 30 שניות. ללא הרשמה.",
+      sub: "הזינו פרמטרים של רכב אמיתי וקבלו ניתוח בדרך כלל תוך 1–2 דקות. ללא הרשמה.",
       labels: {
         brand: "יצרן",
         brandPh: "Toyota",
@@ -426,7 +447,7 @@ window.DATA = {
       decisions: {
         BUY: "לקנות",
         "NO BUY": "לא לקנות",
-        NEGOTIATE: "משא ומתן",
+        CONDITIONAL: "CONDITIONAL",
       },
       liquidity: {
         High: "גבוהה",
@@ -442,14 +463,14 @@ window.DATA = {
       small: "חינם בגרסת MVP. ללא כרטיסי אשראי ומנויים.",
     },
     footer: {
-      tag: "CarDeal AI",
-      desc: "ניתוח AI לסוחרי רכב בישראל. מנתונים — להחלטות.",
+      tag: "CarFlip AI",
+      desc: "AI Assistant לסוחרים וחברות רכב בישראל. מנתונים — להחלטות.",
       cols: [
         { t: "מוצר", links: ["מנתח", "בוט טלגרם", "Roadmap"] },
         { t: "עבור מי", links: ["סוחרים", "מתווכים", "אולמי תצוגה"] },
         { t: "יצירת קשר", links: ["טלגרם", "אימייל"] },
       ],
-      rights: "© 2026 CarDeal AI. כל הזכויות שמורות.",
+      rights: "© 2026 CarFlip AI. כל הזכויות שמורות.",
     },
   },
 };

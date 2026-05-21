@@ -61,7 +61,7 @@ const LOC = {
     market: (ml) => `Рынок: ${ml}`,
     warnPerfApprox: "Обнаружена performance-версия (AMG / M / RS / S), но точных данных по ней нет. Оценка приблизительная — обязательно сверьте цену с живыми объявлениями вручную.",
     warnApprox: "Нет точного совпадения по комплектации. Диапазон прибыли — ориентировочный.",
-    warnPerfDowngrade: "Performance-версия без точных рыночных данных: решение понижено с BUY до NEGOTIATE до ручной проверки.",
+    warnPerfDowngrade: "Performance-версия без точных рыночных данных: решение понижено с BUY до CONDITIONAL до ручной проверки.",
   },
   en: {
     priceGapBig: (v) => `Listed price is around ${v} below estimated market value.`,
@@ -78,7 +78,7 @@ const LOC = {
     market: (ml) => `Market: ${ml}`,
     warnPerfApprox: "Performance version (AMG / M / RS / S) detected but no exact market data available. Estimate is approximate — verify the listing price against live market comps manually.",
     warnApprox: "No exact trim match — profit range is indicative only.",
-    warnPerfDowngrade: "Performance trim without exact price data — BUY downgraded to NEGOTIATE until a manual market check is done.",
+    warnPerfDowngrade: "Performance trim without exact price data — BUY downgraded to CONDITIONAL until a manual market check is done.",
   },
   he: {
     priceGapBig: (v) => `המחיר נמוך בכ-${v} משווי השוק המוערך — מרווח רווח טוב.`,
@@ -95,7 +95,7 @@ const LOC = {
     market: (ml) => `שוק: ${ml}`,
     warnPerfApprox: "זוהתה גרסת ביצועים (AMG / M / RS / S) אך אין עליה נתוני שוק מדויקים. ההערכה משוערת — יש לאמת מחירון מול מודעות חיות ידנית.",
     warnApprox: "אין התאמה מדויקת לגרסה. טווח הרווח אינדיקטיבי בלבד.",
-    warnPerfDowngrade: "גרסת ביצועים ללא נתוני מחיר מדויקים: ההמלצה הורדה מ-BUY ל-NEGOTIATE עד לבדיקה ידנית.",
+    warnPerfDowngrade: "גרסת ביצועים ללא נתוני מחיר מדויקים: ההמלצה הורדה מ-BUY ל-CONDITIONAL עד לבדיקה ידנית.",
   },
 };
 
@@ -167,11 +167,11 @@ function analyzeCar(data, lang) {
   let decision;
   if (price > marketEstimate + 20000) decision = "NO BUY";
   else if (priceGap >= 10000 && mileage <= 120000 && !errorCode) decision = "BUY";
-  else decision = "NEGOTIATE";
+  else decision = "CONDITIONAL";
 
   // Guard-rail: never BUY a performance car without an exact price match.
   if (decision === "BUY" && classification.isPerformance && estimate.isApproximate) {
-    decision = "NEGOTIATE";
+    decision = "CONDITIONAL";
     risks.unshift(L.warnPerfDowngrade);
   }
 
@@ -223,7 +223,7 @@ function Header({ t, lang, setLang, dark, setDark }) {
             <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-gradient-to-br from-blue-500 to-cyan-400 text-white">
               <Icon path={I.car} size={18} />
             </span>
-            <span>CarDeal AI</span>
+            <span>CarFlip AI</span>
           </a>
 
           <nav className="hidden md:flex items-center gap-8">
@@ -298,9 +298,15 @@ function Hero({ t }) {
             <span className="bg-gradient-to-r from-[var(--accent)] to-cyan-400 bg-clip-text text-transparent">{t.hero.h1post}</span>
           </h1>
 
-          <p className="text-lg sm:text-xl text-[var(--fg-secondary)] leading-relaxed mb-8 max-w-2xl">
+          <p className="text-lg sm:text-xl text-[var(--fg-secondary)] leading-relaxed mb-4 max-w-2xl">
             {t.hero.lead}
           </p>
+
+          {t.hero.note && (
+            <p className="text-base text-[var(--fg-muted)] leading-relaxed mb-8 max-w-2xl border-l-4 border-[var(--accent)] pl-4">
+              {t.hero.note}
+            </p>
+          )}
 
           <div className="flex flex-wrap gap-3 mb-10">
             <a href="#demo" className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[var(--fg)] text-[var(--surface)] font-semibold hover:opacity-90 transition-opacity">
@@ -352,6 +358,13 @@ function Problem({ t }) {
         <blockquote className="mt-12 max-w-3xl text-lg italic text-[var(--fg-secondary)] border-l-4 border-[var(--accent)] pl-6">
           {t.problem.quote}
         </blockquote>
+
+        {t.trust && (
+          <div className="mt-8 max-w-3xl p-6 rounded-2xl bg-[var(--surface)] border border-[var(--border)]">
+            <div className="text-lg font-bold mb-2">{t.trust.title}</div>
+            <p className="text-[var(--fg-secondary)] leading-relaxed">{t.trust.body}</p>
+          </div>
+        )}
       </div>
     </section>
   );
@@ -458,7 +471,7 @@ function Demo({ t, lang }) {
   const decisionColor = {
     BUY: "bg-emerald-500/15 text-emerald-500 border-emerald-500/30",
     "NO BUY": "bg-red-500/15 text-red-500 border-red-500/30",
-    NEGOTIATE: "bg-amber-500/15 text-amber-500 border-amber-500/30",
+    CONDITIONAL: "bg-amber-500/15 text-amber-500 border-amber-500/30",
   };
 
   return (
