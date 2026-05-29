@@ -628,7 +628,18 @@ function Footer({ t }) {
               <div className="text-sm font-bold mb-3">{col.t}</div>
               <ul className="space-y-2">
                 {col.links.map((link, j) => (
-                  <li key={j}><a className="text-sm text-[var(--fg-muted)] hover:text-[var(--fg)] transition-colors" href="#">{link}</a></li>
+                  <li key={j}>
+                    {link.href ? (
+                      <a
+                        className="text-sm text-[var(--fg-muted)] hover:text-[var(--fg)] transition-colors"
+                        href={link.href}
+                      >
+                        {link.label}
+                      </a>
+                    ) : (
+                      <span className="text-sm text-[var(--fg-muted)]">{link.label}</span>
+                    )}
+                  </li>
                 ))}
               </ul>
             </div>

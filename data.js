@@ -150,9 +150,15 @@ window.DATA = {
       tag: "CarFlip AI",
       desc: "AI Assistant для дилеров и автокомпаний в Израиле. От данных — к решениям.",
       cols: [
-        { t: "Продукт", links: ["Анализатор", "Telegram-бот", "Roadmap"] },
-        { t: "Для кого", links: ["Дилеры", "Перекупщики", "Автосалоны"] },
-        { t: "Связь", links: ["Telegram", "Email"] },
+        { t: "Продукт", links: [{ label: "Анализатор" }, { label: "Telegram-бот" }, { label: "Roadmap" }] },
+        { t: "Для кого", links: [{ label: "Дилеры" }, { label: "Перекупщики" }, { label: "Автосалоны" }] },
+        {
+          t: "Связь",
+          links: [
+            { label: "Telegram", href: "https://t.me/carflip_ai_bot" },
+            { label: "carflipauto.ai@gmail.com", href: "mailto:carflipauto.ai@gmail.com" },
+          ],
+        },
       ],
       rights: "© 2026 CarFlip AI. Все права защищены.",
     },
@@ -308,9 +314,15 @@ window.DATA = {
       tag: "CarFlip AI",
       desc: "AI Assistant for dealers and automotive companies in Israel. From data to decisions.",
       cols: [
-        { t: "Product", links: ["Analyzer", "Telegram bot", "Roadmap"] },
-        { t: "For whom", links: ["Dealers", "Resellers", "Showrooms"] },
-        { t: "Contact", links: ["Telegram", "Email"] },
+        { t: "Product", links: [{ label: "Analyzer" }, { label: "Telegram bot" }, { label: "Roadmap" }] },
+        { t: "For whom", links: [{ label: "Dealers" }, { label: "Resellers" }, { label: "Showrooms" }] },
+        {
+          t: "Contact",
+          links: [
+            { label: "Telegram", href: "https://t.me/carflip_ai_bot" },
+            { label: "carflipauto.ai@gmail.com", href: "mailto:carflipauto.ai@gmail.com" },
+          ],
+        },
       ],
       rights: "© 2026 CarFlip AI. All rights reserved.",
     },
@@ -466,9 +478,15 @@ window.DATA = {
       tag: "CarFlip AI",
       desc: "AI Assistant לסוחרים וחברות רכב בישראל. מנתונים — להחלטות.",
       cols: [
-        { t: "מוצר", links: ["מנתח", "בוט טלגרם", "Roadmap"] },
-        { t: "עבור מי", links: ["סוחרים", "מתווכים", "אולמי תצוגה"] },
-        { t: "יצירת קשר", links: ["טלגרם", "אימייל"] },
+        { t: "מוצר", links: [{ label: "מנתח" }, { label: "בוט טלגרם" }, { label: "Roadmap" }] },
+        { t: "עבור מי", links: [{ label: "סוחרים" }, { label: "מתווכים" }, { label: "אולמי תצוגה" }] },
+        {
+          t: "יצירת קשר",
+          links: [
+            { label: "טלגרם", href: "https://t.me/carflip_ai_bot" },
+            { label: "carflipauto.ai@gmail.com", href: "mailto:carflipauto.ai@gmail.com" },
+          ],
+        },
       ],
       rights: "© 2026 CarFlip AI. כל הזכויות שמורות.",
     },
